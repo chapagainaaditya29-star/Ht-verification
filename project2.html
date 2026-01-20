@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Simple Calculator</title>
+
     <style>
+        /* Page styling and centering calculator */
         body {
             font-family: Arial, sans-serif;
             background: #f2f2f2;
@@ -13,6 +15,7 @@
             height: 100vh;
         }
 
+        /* Calculator main container */
         .calculator {
             background: #fff;
             padding: 20px;
@@ -21,6 +24,7 @@
             width: 260px;
         }
 
+        /* Display screen */
         #display {
             width: 100%;
             height: 40px;
@@ -30,24 +34,28 @@
             padding: 5px;
         }
 
+        /* Button layout using CSS Grid */
         .buttons {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 8px;
         }
 
+        /* Common button styling */
         button {
             padding: 15px;
             font-size: 16px;
             cursor: pointer;
         }
 
+        /* Equal button styling */
         .equal {
             grid-column: span 2;
             background: #4CAF50;
             color: white;
         }
 
+        /* Clear button styling */
         .clear {
             background: #f44336;
             color: white;
@@ -56,15 +64,22 @@
 </head>
 <body>
 
+<!-- Calculator structure -->
 <div class="calculator">
+
+    <!-- Display (disabled to avoid manual typing) -->
     <input type="text" id="display" disabled>
 
+    <!-- Calculator buttons -->
     <div class="buttons">
+
+        <!-- Clear and operators -->
         <button onclick="clearDisplay()" class="clear">C</button>
         <button onclick="appendValue('/')">/</button>
         <button onclick="appendValue('*')">*</button>
         <button onclick="appendValue('-')">-</button>
 
+        <!-- Number buttons -->
         <button onclick="appendValue('7')">7</button>
         <button onclick="appendValue('8')">8</button>
         <button onclick="appendValue('9')">9</button>
@@ -73,28 +88,33 @@
         <button onclick="appendValue('4')">4</button>
         <button onclick="appendValue('5')">5</button>
         <button onclick="appendValue('6')">6</button>
-        <button onclick="calculate()" class="equal">=</button>
 
         <button onclick="appendValue('1')">1</button>
         <button onclick="appendValue('2')">2</button>
         <button onclick="appendValue('3')">3</button>
 
+        <!-- Zero, decimal and equal -->
         <button onclick="appendValue('0')">0</button>
         <button onclick="appendValue('.')">.</button>
+        <button onclick="calculate()" class="equal">=</button>
     </div>
 </div>
 
 <script>
+    /* Reference to display input */
     const display = document.getElementById("display");
 
+    /* Adds clicked value to display */
     function appendValue(value) {
         display.value += value;
     }
 
+    /* Clears the display */
     function clearDisplay() {
         display.value = "";
     }
 
+    /* Calculates the result */
     function calculate() {
         try {
             display.value = eval(display.value);
