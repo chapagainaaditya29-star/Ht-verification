@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Rock Paper Scissors</title>
+
     <style>
+        /* Page styling and centering the game */
         body {
             font-family: Arial, sans-serif;
             background: #f3f3f3;
@@ -13,6 +15,7 @@
             height: 100vh;
         }
 
+        /* Main game container */
         .game {
             background: white;
             padding: 25px;
@@ -22,10 +25,12 @@
             width: 300px;
         }
 
+        /* Heading spacing */
         h2 {
             margin-bottom: 15px;
         }
 
+        /* Button styling */
         button {
             padding: 10px 15px;
             margin: 5px;
@@ -33,12 +38,14 @@
             cursor: pointer;
         }
 
+        /* Result text styling */
         .result {
             margin-top: 15px;
             font-size: 18px;
             font-weight: bold;
         }
 
+        /* Area showing user and computer choices */
         .choices {
             margin-top: 10px;
         }
@@ -46,24 +53,33 @@
 </head>
 <body>
 
+<!-- Rock Paper Scissors Game Layout -->
 <div class="game">
     <h2>Rock Paper Scissors</h2>
 
+    <!-- User choice buttons -->
     <button onclick="play('Rock')">✊ Rock</button>
     <button onclick="play('Paper')">✋ Paper</button>
     <button onclick="play('Scissors')">✌️ Scissors</button>
 
+    <!-- Display choices and result -->
     <div class="choices" id="choices"></div>
     <div class="result" id="result"></div>
 </div>
 
 <script>
+    /* Main game function */
     function play(userChoice) {
+
+        // Possible choices
         const choices = ["Rock", "Paper", "Scissors"];
+
+        // Random computer choice
         const computerChoice = choices[Math.floor(Math.random() * 3)];
 
         let result = "";
 
+        /* Game logic to decide winner */
         if (userChoice === computerChoice) {
             result = "It's a Tie!";
         } else if (
@@ -76,9 +92,11 @@
             result = "You Lose!";
         }
 
+        /* Display selected choices */
         document.getElementById("choices").innerHTML =
             `You chose <b>${userChoice}</b><br>Computer chose <b>${computerChoice}</b>`;
 
+        /* Display game result */
         document.getElementById("result").innerText = result;
     }
 </script>
